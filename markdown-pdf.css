@@ -1,0 +1,147 @@
+/* ================================================
+   Ahmed CV & Cover Letter — Markdown PDF Style
+   Place in SAME folder as .md files
+   ================================================ */
+
+@media print {
+  @page { margin: 12mm 14mm 12mm 14mm; size: A4; }
+}
+header, footer { display: none !important; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.32;
+  margin: 0;
+  padding: 0;
+  color: #111;
+}
+
+/* ── Headings ─────────────────────────────────── */
+
+h1 {
+  font-size: 18pt;
+  font-weight: bold;
+  margin: 0 0 2px 0;
+  padding: 0;
+  border: none;
+  line-height: 1.2;
+}
+
+/* Section headings: PROFESSIONAL EXPERIENCE etc. */
+h2 {
+  font-size: 10pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 8px 0 3px 0;
+  padding: 0 0 2px 0;
+  border-bottom: 1.5px solid #222;
+  line-height: 1.3;
+}
+
+/* Not used in CV body — defined defensively to avoid browser defaults */
+h3 {
+  font-size: 10.5pt;
+  font-weight: bold;
+  margin: 6px 0 1px 0;
+  padding: 0;
+  border: none;
+  line-height: 1.3;
+}
+
+/* ── Body text ────────────────────────────────── */
+
+p {
+  margin: 0;
+  padding: 0;
+  line-height: 1.32;
+}
+
+p + p { margin-top: 3px; }
+
+/* ── Bullet lists (experience, projects) ──────── */
+
+ul {
+  margin: 2px 0 3px 0;
+  padding-left: 13px;
+  list-style-type: disc;
+}
+
+li {
+  margin: 1px 0;
+  padding: 0;
+  line-height: 1.32;
+}
+
+/* ── Horizontal rule (header divider only) ────── */
+
+hr {
+  margin: 4px 0 6px 0;
+  border: none;
+  border-top: 1px solid #888;
+}
+
+/* ── Skills table ─────────────────────────────── */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3px 0 4px 0;
+  font-size: 10.5pt;
+}
+
+th, td {
+  text-align: left;
+  padding: 3px 6px;
+  border-bottom: 1px solid #ddd;
+  line-height: 1.3;
+  vertical-align: top;
+}
+
+th {
+  font-weight: bold;
+  background: #f5f5f5;
+}
+
+td:first-child {
+  white-space: nowrap;
+  width: 130px;
+  font-weight: bold;
+}
+
+/* ── Inline elements ──────────────────────────── */
+
+strong { font-weight: bold; }
+em     { font-style: italic; }
+a      { color: #111; text-decoration: none; }
+code   { font-family: inherit; font-size: inherit; background: none; }
+
+/* ── Page-break control ───────────────────────── */
+
+/* Explicit page break: put <div class="page"/> in the markdown */
+.page { page-break-after: always; break-after: page; }
+
+/* Never split a single bullet or table row across pages */
+li, tr { page-break-inside: avoid; break-inside: avoid; }
+
+/* Never leave a section heading alone at the bottom of a page */
+h2 { page-break-after: avoid; break-after: avoid; }
+
+/* Keep a role/project header (bold paragraph) with its bullet list */
+p  { page-break-after: avoid; break-after: avoid; }
+ul { page-break-before: avoid; break-before: avoid; }
+
+/* Keep an entire role/project block (header + bullets) on one page */
+.keep { page-break-inside: avoid; break-inside: avoid; }
+
+/* Chrome's print engine ignores break-inside on bullets, so keep at least
+   two lines of a bullet on each side of a page break */
+li, p { orphans: 2; widows: 2; }
+
+/* ── Spacing adjustments ──────────────────────── */
+
+h2 + p  { margin-top: 3px; }
+h2 + ul { margin-top: 3px; }
+ul + p  { margin-top: 4px; }
+p + ul  { margin-top: 2px; }
